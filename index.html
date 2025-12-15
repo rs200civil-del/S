@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Role Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Login Screen -->
+        <section id="login-screen" class="screen active">
+            <div class="hero-content">
+                <div class="logo-badge">Student Registration</div>
+                <h1>Skills Audit Access</h1>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Student Name</label>
+                        <input type="text" id="student-name" required placeholder="Enter full name">
+                    </div>
+                    <div class="input-group">
+                        <label>Pearson No</label>
+                        <input type="text" id="pearson-no" required placeholder="Enter Pearson number">
+                    </div>
+                    <div class="input-group">
+                        <label>Student Reg. No</label>
+                        <input type="text" id="student-reg" required placeholder="Enter registration number">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="student-email" required placeholder="Enter student email">
+                    </div>
+                    <button type="submit" class="primary-btn">Proceed to Assessment <span
+                            class="arrow">→</span></button>
+                </form>
+            </div>
+            <div class="decorative-circle"></div>
+        </section>
+
+        <!-- Welcome Screen -->
+        <header id="welcome-screen" class="screen hidden">
+            <div class="hero-content">
+                <div class="logo-badge">Construction Skills Audit</div>
+                <h1>Professional Self-Analysis</h1>
+
+                <div style="font-size: 4rem; margin: 40px 0;">
+                    🏗️
+                </div>
+
+                <p class="description">
+                    Complete this <strong>25-question assessment</strong> to generate your personal SWOT analysis and
+                    identify your natural aptitudes within the built environment sector.
+                </p>
+                <button id="start-btn" class="primary-btn pulse-anim">Start Analysis <span
+                        class="arrow">→</span></button>
+            </div>
+            <div class="decorative-circle-2"></div>
+        </header>
+
+        <!-- Quiz Screen -->
+        <main id="quiz-screen" class="screen hidden">
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="quiz-header">
+                <span id="question-count">Question 1/25</span>
+            </div>
+
+            <div class="question-card">
+                <h2 id="question-text">Question goes here?</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div id="report-header" class="report-header hidden-on-screen">
+                <h2>Construction Skills Audit Report</h2>
+                <div class="student-details-grid">
+                    <p><strong>Name:</strong> <span id="display-name"></span></p>
+                    <p><strong>Pearson No:</strong> <span id="display-pearson"></span></p>
+                    <p><strong>Reg. No:</strong> <span id="display-reg"></span></p>
+                    <p><strong>Email:</strong> <span id="display-email"></span></p>
+                    <p><strong>Date:</strong> <span id="display-date"></span></p>
+                </div>
+                <hr style="border: 1px solid #ccc; margin: 20px 0;">
+            </div>
+
+            <div class="result-header">
+                <h2>Assessment Complete!</h2>
+                <p>Here are your top role recommendations.</p>
+            </div>
+
+            <div class="recommendations">
+                <div class="role-card primary">
+                    <div class="badge">Primary Match</div>
+                    <h3 id="primary-role">Project Manager</h3>
+                    <p id="primary-desc">You are a natural leader with great organizational skills.</p>
+                </div>
+
+                <div class="role-card secondary">
+                    <div class="badge">Secondary Match</div>
+                    <h3 id="secondary-role">Quantity Surveyor</h3>
+                    <p id="secondary-desc">You have a keen eye for costs and value.</p>
+                </div>
+            </div>
+
+            <div class="swot-container">
+                <h3>SWOT Analysis</h3>
+                <div class="swot-grid">
+                    <div class="swot-box strengths">
+                        <h4>YOUR STRENGTHS</h4>
+                        <ul id="strengths-list">
+                            <!-- List items injected via JS -->
+                        </ul>
+                    </div>
+                    <div class="swot-box weaknesses">
+                        <h4>POTENTIAL WEAKNESSES</h4>
+                        <ul id="weaknesses-list">
+                            <!-- List items injected via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group no-print">
+                <button id="print-btn" class="secondary-btn">Print Report</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
